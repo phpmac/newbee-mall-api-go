@@ -1,0 +1,30 @@
+## Docker 环境配置, MySQL 指向 docker-compose 服务名
+local:
+  path: static
+mysql:
+  path: mysql
+  port: "3306"
+  config: charset=utf8mb4&parseTime=True&loc=Local
+  db-name: mall
+  username: mall
+  password: mall
+  max-idle-conns: 10
+  max-open-conns: 100
+  log-mode: "silent"
+  log-zap: true
+system:
+  addr: 8888
+  db-type: mysql
+  oss-type: local
+  use-multipoint: false
+  iplimit-count: 15000
+  iplimit-time: 3600
+zap:
+  level: info
+  format: console
+  prefix: "[newbee_mall]"
+  director: log
+  showLine: true
+  encode-level: LowercaseColorLevelEncoder
+  stacktrace-key: stacktrace
+  log-in-console: true

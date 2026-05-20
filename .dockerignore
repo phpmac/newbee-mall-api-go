@@ -1,0 +1,18 @@
+.git
+.gitignore
+*.md
+LICENSE
+log/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+server
+mall-server
+docker-compose.yml
+.dockerignore
+Dockerfile
+# 排除 static-files 中的图片, 保留 schema.sql
+static-files/*.png

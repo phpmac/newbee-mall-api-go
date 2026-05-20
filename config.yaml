@@ -5,7 +5,7 @@ mysql:
   path: 127.0.0.1
   port: "3306"
   config: charset=utf8mb4&parseTime=True&loc=Local
-  db-name: newbee_mall_db_v2
+  db-name: mall
   username: root
   password: root
   max-idle-conns: 0
