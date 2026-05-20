@@ -4,7 +4,7 @@ import (
 	"github.com/spf13/viper"
 	"go.uber.org/zap"
 	"gorm.io/gorm"
-	"github.com/web3-mall/mall-server/config"
+	"main.go/config"
 )
 
 var (

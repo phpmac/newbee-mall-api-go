@@ -3,10 +3,10 @@ package mall
 import (
 	"errors"
 	"github.com/jinzhu/copier"
-	"github.com/web3-mall/mall-server/global"
-	mallRes "github.com/web3-mall/mall-server/model/mall/response"
-	"github.com/web3-mall/mall-server/model/manage"
-	"github.com/web3-mall/mall-server/utils"
+	"main.go/global"
+	mallRes "main.go/model/mall/response"
+	"main.go/model/manage"
+	"main.go/utils"
 )
 
 type MallGoodsInfoService struct {

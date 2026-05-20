@@ -3,14 +3,14 @@ package mall
 import (
 	"errors"
 	"github.com/jinzhu/copier"
-	"github.com/web3-mall/mall-server/global"
-	"github.com/web3-mall/mall-server/model/common"
-	"github.com/web3-mall/mall-server/model/common/enum"
-	"github.com/web3-mall/mall-server/model/mall"
-	mallRes "github.com/web3-mall/mall-server/model/mall/response"
-	"github.com/web3-mall/mall-server/model/manage"
-	"github.com/web3-mall/mall-server/utils"
 	"gorm.io/gorm"
+	"main.go/global"
+	"main.go/model/common"
+	"main.go/model/common/enum"
+	"main.go/model/mall"
+	mallRes "main.go/model/mall/response"
+	"main.go/model/manage"
+	"main.go/utils"
 	"time"
 )
 

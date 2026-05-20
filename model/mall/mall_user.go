@@ -1,7 +1,7 @@
 package mall
 
 import (
-	"github.com/web3-mall/mall-server/model/common"
+	"main.go/model/common"
 )
 
 type MallUser struct {

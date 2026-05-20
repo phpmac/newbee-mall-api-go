@@ -1,6 +1,6 @@
 package example
 
-import "github.com/web3-mall/mall-server/model/common"
+import "main.go/model/common"
 
 type ExaFileUploadAndDownload struct {
 	ID         int             `gorm:"primarykey"`                                                      // 主键ID

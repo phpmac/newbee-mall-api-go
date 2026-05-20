@@ -2,8 +2,8 @@ package core
 
 import (
 	"fmt"
-	"github.com/web3-mall/mall-server/global"
-	"github.com/web3-mall/mall-server/initialize"
+	"main.go/global"
+	"main.go/initialize"
 	"time"
 
 	"go.uber.org/zap"

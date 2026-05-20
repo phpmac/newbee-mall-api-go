@@ -1,8 +1,8 @@
 package mall
 
 import (
-	"github.com/web3-mall/mall-server/global"
-	"github.com/web3-mall/mall-server/model/mall"
+	"main.go/global"
+	"main.go/model/mall"
 )
 
 type MallUserTokenService struct {

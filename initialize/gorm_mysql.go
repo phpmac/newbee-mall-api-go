@@ -3,8 +3,8 @@ package initialize
 import (
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
-	"github.com/web3-mall/mall-server/global"
-	"github.com/web3-mall/mall-server/initialize/internal"
+	"main.go/global"
+	"main.go/initialize/internal"
 )
 
 func GormMysql() *gorm.DB {

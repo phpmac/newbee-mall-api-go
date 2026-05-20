@@ -2,13 +2,13 @@ package manage
 
 import (
 	"errors"
-	"github.com/web3-mall/mall-server/global"
-	"github.com/web3-mall/mall-server/model/common"
-	"github.com/web3-mall/mall-server/model/common/request"
-	"github.com/web3-mall/mall-server/model/manage"
-	manageReq "github.com/web3-mall/mall-server/model/manage/request"
-	"github.com/web3-mall/mall-server/utils"
 	"gorm.io/gorm"
+	"main.go/global"
+	"main.go/model/common"
+	"main.go/model/common/request"
+	"main.go/model/manage"
+	manageReq "main.go/model/manage/request"
+	"main.go/utils"
 	"strconv"
 	"time"
 )

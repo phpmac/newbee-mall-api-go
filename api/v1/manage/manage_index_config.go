@@ -2,11 +2,11 @@ package manage
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/web3-mall/mall-server/global"
-	"github.com/web3-mall/mall-server/model/common/request"
-	"github.com/web3-mall/mall-server/model/common/response"
-	manageReq "github.com/web3-mall/mall-server/model/manage/request"
 	"go.uber.org/zap"
+	"main.go/global"
+	"main.go/model/common/request"
+	"main.go/model/common/response"
+	manageReq "main.go/model/manage/request"
 	"strconv"
 )
 

@@ -3,7 +3,7 @@ package internal
 import (
 	"fmt"
 	"gorm.io/gorm/logger"
-	"github.com/web3-mall/mall-server/global"
+	"main.go/global"
 )
 
 type writer struct {

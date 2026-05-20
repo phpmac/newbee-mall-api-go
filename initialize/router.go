@@ -2,9 +2,9 @@ package initialize
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/web3-mall/mall-server/global"
-	"github.com/web3-mall/mall-server/middleware"
-	"github.com/web3-mall/mall-server/router"
+	"main.go/global"
+	"main.go/middleware"
+	"main.go/router"
 	"net/http"
 )
 

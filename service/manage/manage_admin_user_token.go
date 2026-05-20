@@ -1,8 +1,8 @@
 package manage
 
 import (
-	"github.com/web3-mall/mall-server/global"
-	"github.com/web3-mall/mall-server/model/manage"
+	"main.go/global"
+	"main.go/model/manage"
 )
 
 type ManageAdminUserTokenService struct {

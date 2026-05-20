@@ -83,7 +83,7 @@ func md5Hash(input string) string {
 
 // uniqueName 生成唯一用户名, 不超过11字符(login_name varchar(11))
 func uniqueName(prefix string) string {
-	ts := time.Now().UnixNano()/1e6 % 10000 // 取后4位毫秒
+	ts := time.Now().UnixNano() / 1e6 % 10000 // 取后4位毫秒
 	return fmt.Sprintf("%s%d", prefix, ts)
 }
 

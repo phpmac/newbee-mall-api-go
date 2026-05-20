@@ -1,6 +1,6 @@
 package response
 
-import "github.com/web3-mall/mall-server/model/common"
+import "main.go/model/common"
 
 type NewBeeMallOrderDetailVO struct {
 	OrderId                int                     `json:"orderId"`

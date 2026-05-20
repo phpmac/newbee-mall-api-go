@@ -1,7 +1,7 @@
 package request
 
 import (
-	"github.com/web3-mall/mall-server/model/common/request"
+	"main.go/model/common/request"
 )
 
 type MallShopCartSearch struct {

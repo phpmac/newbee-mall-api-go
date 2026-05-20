@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"github.com/fsnotify/fsnotify"
 	"github.com/spf13/viper"
-	"github.com/web3-mall/mall-server/global"
-	"github.com/web3-mall/mall-server/utils"
+	"main.go/global"
+	"main.go/utils"
 	"os"
 )
 

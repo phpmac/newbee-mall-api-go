@@ -1,9 +1,9 @@
 package mall
 
 import (
-	"github.com/web3-mall/mall-server/global"
-	"github.com/web3-mall/mall-server/model/mall/response"
-	"github.com/web3-mall/mall-server/model/manage"
+	"main.go/global"
+	"main.go/model/mall/response"
+	"main.go/model/manage"
 )
 
 type MallCarouselService struct {

@@ -1,8 +1,8 @@
 package request
 
 import (
-	"github.com/web3-mall/mall-server/model/common"
-	"github.com/web3-mall/mall-server/model/common/request"
+	"main.go/model/common"
+	"main.go/model/common/request"
 )
 
 type MallGoodsCategoryReq struct {

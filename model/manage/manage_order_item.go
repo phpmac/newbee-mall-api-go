@@ -1,6 +1,6 @@
 package manage
 
-import "github.com/web3-mall/mall-server/model/common"
+import "main.go/model/common"
 
 type MallOrderItem struct {
 	OrderItemId   int             `json:"orderItemId" gorm:"primarykey;AUTO_INCREMENT"`

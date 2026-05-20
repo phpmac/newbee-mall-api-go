@@ -2,7 +2,7 @@ package middleware
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/web3-mall/mall-server/global"
+	"main.go/global"
 	"net/http"
 	"strings"
 )

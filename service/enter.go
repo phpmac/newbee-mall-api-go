@@ -1,9 +1,9 @@
 package service
 
 import (
-	"github.com/web3-mall/mall-server/service/example"
-	"github.com/web3-mall/mall-server/service/mall"
-	"github.com/web3-mall/mall-server/service/manage"
+	"main.go/service/example"
+	"main.go/service/mall"
+	"main.go/service/manage"
 )
 
 type ServiceGroup struct {

@@ -1,6 +1,6 @@
 package mall
 
-import "github.com/web3-mall/mall-server/service"
+import "main.go/service"
 
 type MallGroup struct {
 	MallIndexApi

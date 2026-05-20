@@ -1,8 +1,8 @@
 package v1
 
 import (
-	"github.com/web3-mall/mall-server/api/v1/mall"
-	"github.com/web3-mall/mall-server/api/v1/manage"
+	"main.go/api/v1/mall"
+	"main.go/api/v1/manage"
 )
 
 type ApiGroup struct {
