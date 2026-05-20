@@ -1,8 +1,8 @@
 package request
 
 import (
-	"main.go/model/common/request"
-	"main.go/model/manage"
+	"github.com/web3-mall/mall-server/model/common/request"
+	"github.com/web3-mall/mall-server/model/manage"
 )
 
 type MallUserSearch struct {

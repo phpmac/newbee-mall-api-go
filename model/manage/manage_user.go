@@ -1,7 +1,7 @@
 package manage
 
 import (
-	"main.go/model/common"
+	"github.com/web3-mall/mall-server/model/common"
 )
 
 // MallUser 商城用户信息

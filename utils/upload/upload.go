@@ -1,7 +1,7 @@
 package upload
 
 import (
-	"main.go/global"
+	"github.com/web3-mall/mall-server/global"
 	"mime/multipart"
 )
 

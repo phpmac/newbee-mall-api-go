@@ -5,10 +5,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
-	"main.go/global"
-	"main.go/model/common/response"
-	mallReq "main.go/model/mall/request"
-	"main.go/utils"
+	"github.com/web3-mall/mall-server/global"
+	"github.com/web3-mall/mall-server/model/common/response"
+	mallReq "github.com/web3-mall/mall-server/model/mall/request"
+	"github.com/web3-mall/mall-server/utils"
 )
 
 type MallShopCartApi struct {

@@ -2,7 +2,7 @@ package manage
 
 import (
 	"github.com/gin-gonic/gin"
-	v1 "main.go/api/v1"
+	v1 "github.com/web3-mall/mall-server/api/v1"
 )
 
 type ManageGoodsInfoRouter struct {

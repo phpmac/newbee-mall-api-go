@@ -4,7 +4,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 	"log"
-	"main.go/global"
+	"github.com/web3-mall/mall-server/global"
 	"os"
 	"time"
 )

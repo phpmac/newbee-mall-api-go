@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
-	"main.go/global"
-	"main.go/utils"
+	"github.com/web3-mall/mall-server/global"
+	"github.com/web3-mall/mall-server/utils"
 	"os"
 	"time"
 )

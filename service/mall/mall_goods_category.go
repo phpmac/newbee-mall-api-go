@@ -2,10 +2,10 @@ package mall
 
 import (
 	"github.com/jinzhu/copier"
-	"main.go/global"
-	"main.go/model/common/enum"
-	mallRes "main.go/model/mall/response"
-	"main.go/model/manage"
+	"github.com/web3-mall/mall-server/global"
+	"github.com/web3-mall/mall-server/model/common/enum"
+	mallRes "github.com/web3-mall/mall-server/model/mall/response"
+	"github.com/web3-mall/mall-server/model/manage"
 )
 
 type MallGoodsCategoryService struct {

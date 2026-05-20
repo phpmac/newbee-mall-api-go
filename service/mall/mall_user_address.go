@@ -3,10 +3,10 @@ package mall
 import (
 	"errors"
 	"github.com/jinzhu/copier"
-	"main.go/global"
-	"main.go/model/common"
-	"main.go/model/mall"
-	mallReq "main.go/model/mall/request"
+	"github.com/web3-mall/mall-server/global"
+	"github.com/web3-mall/mall-server/model/common"
+	"github.com/web3-mall/mall-server/model/mall"
+	mallReq "github.com/web3-mall/mall-server/model/mall/request"
 	"time"
 )
 

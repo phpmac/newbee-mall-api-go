@@ -2,10 +2,10 @@ package example
 
 import (
 	"errors"
-	"main.go/global"
-	"main.go/model/common/request"
-	"main.go/model/example"
-	"main.go/utils/upload"
+	"github.com/web3-mall/mall-server/global"
+	"github.com/web3-mall/mall-server/model/common/request"
+	"github.com/web3-mall/mall-server/model/example"
+	"github.com/web3-mall/mall-server/utils/upload"
 	"mime/multipart"
 	"strings"
 )

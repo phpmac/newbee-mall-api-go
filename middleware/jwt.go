@@ -2,8 +2,8 @@ package middleware
 
 import (
 	"github.com/gin-gonic/gin"
-	"main.go/model/common/response"
-	"main.go/service"
+	"github.com/web3-mall/mall-server/model/common/response"
+	"github.com/web3-mall/mall-server/service"
 	"time"
 )
 

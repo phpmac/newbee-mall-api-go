@@ -1,8 +1,8 @@
 package router
 
 import (
-	"main.go/router/mall"
-	"main.go/router/manage"
+	"github.com/web3-mall/mall-server/router/mall"
+	"github.com/web3-mall/mall-server/router/manage"
 )
 
 type RouterGroup struct {

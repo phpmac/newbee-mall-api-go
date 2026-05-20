@@ -1,6 +1,6 @@
 package response
 
-import "main.go/model/common"
+import "github.com/web3-mall/mall-server/model/common"
 
 type MallOrderResponse struct {
 	OrderId                int                     `json:"orderId"`

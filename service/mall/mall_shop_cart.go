@@ -5,13 +5,13 @@ import (
 	"time"
 
 	"github.com/jinzhu/copier"
-	"main.go/global"
-	"main.go/model/common"
-	"main.go/model/mall"
-	mallReq "main.go/model/mall/request"
-	mallRes "main.go/model/mall/response"
-	"main.go/model/manage"
-	"main.go/utils"
+	"github.com/web3-mall/mall-server/global"
+	"github.com/web3-mall/mall-server/model/common"
+	"github.com/web3-mall/mall-server/model/mall"
+	mallReq "github.com/web3-mall/mall-server/model/mall/request"
+	mallRes "github.com/web3-mall/mall-server/model/mall/response"
+	"github.com/web3-mall/mall-server/model/manage"
+	"github.com/web3-mall/mall-server/utils"
 )
 
 type MallShopCartService struct {

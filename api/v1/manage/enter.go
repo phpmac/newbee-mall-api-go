@@ -1,6 +1,6 @@
 package manage
 
-import "main.go/service"
+import "github.com/web3-mall/mall-server/service"
 
 type ManageGroup struct {
 	ManageAdminUserApi

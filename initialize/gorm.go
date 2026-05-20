@@ -2,7 +2,7 @@ package initialize
 
 import (
 	"gorm.io/gorm"
-	"main.go/global"
+	"github.com/web3-mall/mall-server/global"
 )
 
 // Gorm 初始化数据库并产生数据库全局变量

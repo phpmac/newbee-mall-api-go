@@ -3,8 +3,8 @@ package example
 import (
 	"errors"
 	"gorm.io/gorm"
-	"main.go/global"
-	"main.go/model/example"
+	"github.com/web3-mall/mall-server/global"
+	"github.com/web3-mall/mall-server/model/example"
 )
 
 type FileUploadAndDownloadService struct {

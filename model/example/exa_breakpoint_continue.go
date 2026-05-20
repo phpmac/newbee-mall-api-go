@@ -1,7 +1,7 @@
 package example
 
 import (
-	"main.go/model/common"
+	"github.com/web3-mall/mall-server/model/common"
 )
 
 // file struct, 文件结构体

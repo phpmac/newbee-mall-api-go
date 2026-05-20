@@ -1,6 +1,6 @@
 package response
 
-import "main.go/model/example"
+import "github.com/web3-mall/mall-server/model/example"
 
 type FilePathResponse struct {
 	FilePath string `json:"filePath"`
