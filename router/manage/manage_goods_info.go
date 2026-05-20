@@ -3,13 +3,14 @@ package manage
 import (
 	"github.com/gin-gonic/gin"
 	v1 "github.com/web3-mall/mall-server/api/v1"
+	"github.com/web3-mall/mall-server/middleware"
 )
 
 type ManageGoodsInfoRouter struct {
 }
 
 func (m *ManageGoodsInfoRouter) InitManageGoodsInfoRouter(Router *gin.RouterGroup) {
-	mallGoodsInfoRouter := Router.Group("v1")
+	mallGoodsInfoRouter := Router.Group("v1").Use(middleware.AdminJWTAuth())
 	var mallGoodsInfoApi = v1.ApiGroupApp.ManageApiGroup.ManageGoodsInfoApi
 	{
 		mallGoodsInfoRouter.POST("goods", mallGoodsInfoApi.CreateGoodsInfo)                    // 新建MallGoodsInfo

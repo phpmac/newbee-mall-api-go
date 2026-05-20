@@ -2,11 +2,11 @@ package mall
 
 import (
 	"github.com/gin-gonic/gin"
-	"go.uber.org/zap"
 	"github.com/web3-mall/mall-server/global"
 	"github.com/web3-mall/mall-server/model/common/response"
 	mallReq "github.com/web3-mall/mall-server/model/mall/request"
 	"github.com/web3-mall/mall-server/utils"
+	"go.uber.org/zap"
 	"strconv"
 )
 
@@ -15,9 +15,13 @@ type MallOrderApi struct {
 
 func (m *MallOrderApi) SaveOrder(c *gin.Context) {
 	var saveOrderParam mallReq.SaveOrderParam
-	_ = c.ShouldBindJSON(&saveOrderParam)
+	if err := c.ShouldBindJSON(&saveOrderParam); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	if err := utils.Verify(saveOrderParam, utils.SaveOrderParamVerify); err != nil {
 		response.FailWithMessage(err.Error(), c)
+		return
 	}
 	token := c.GetHeader("token")
 
@@ -25,30 +29,34 @@ func (m *MallOrderApi) SaveOrder(c *gin.Context) {
 	err, itemsForSave := mallShopCartService.GetCartItemsForSettle(token, saveOrderParam.CartItemIds)
 	if len(itemsForSave) < 1 {
 		response.FailWithMessage("无数据:"+err.Error(), c)
+		return
+	}
+	// 总价
+	for _, newBeeMallShoppingCartItemVO := range itemsForSave {
+		priceTotal = priceTotal + newBeeMallShoppingCartItemVO.GoodsCount*newBeeMallShoppingCartItemVO.SellingPrice
+	}
+	if priceTotal < 1 {
+		response.FailWithMessage("价格异常", c)
+		return
+	}
+	_, userAddress := mallUserAddressService.GetMallUserDefaultAddress(token)
+	if err, saveOrderResult := mallOrderService.SaveOrder(token, userAddress, itemsForSave); err != nil {
+		global.GVA_LOG.Error("生成订单失败", zap.Error(err))
+		response.FailWithMessage("生成订单失败:"+err.Error(), c)
+		return
 	} else {
-		//总价
-		for _, newBeeMallShoppingCartItemVO := range itemsForSave {
-			priceTotal = priceTotal + newBeeMallShoppingCartItemVO.GoodsCount*newBeeMallShoppingCartItemVO.SellingPrice
-		}
-		if priceTotal < 1 {
-			response.FailWithMessage("价格异常", c)
-		}
-		_, userAddress := mallUserAddressService.GetMallUserDefaultAddress(token)
-		if err, saveOrderResult := mallOrderService.SaveOrder(token, userAddress, itemsForSave); err != nil {
-			global.GVA_LOG.Error("生成订单失败", zap.Error(err))
-			response.FailWithMessage("生成订单失败:"+err.Error(), c)
-		} else {
-			response.OkWithData(saveOrderResult, c)
-		}
+		response.OkWithData(saveOrderResult, c)
 	}
 }
 
 func (m *MallOrderApi) PaySuccess(c *gin.Context) {
 	orderNo := c.Query("orderNo")
 	payType, _ := strconv.Atoi(c.Query("payType"))
-	if err := mallOrderService.PaySuccess(orderNo, payType); err != nil {
+	token := c.GetHeader("token")
+	if err := mallOrderService.PaySuccess(token, orderNo, payType); err != nil {
 		global.GVA_LOG.Error("订单支付失败", zap.Error(err))
 		response.FailWithMessage("订单支付失败:"+err.Error(), c)
+		return
 	}
 	response.OkWithMessage("订单支付成功", c)
 }
@@ -59,21 +67,22 @@ func (m *MallOrderApi) FinishOrder(c *gin.Context) {
 	if err := mallOrderService.FinishOrder(token, orderNo); err != nil {
 		global.GVA_LOG.Error("订单签收失败", zap.Error(err))
 		response.FailWithMessage("订单签收失败:"+err.Error(), c)
+		return
 	}
 	response.OkWithMessage("订单签收成功", c)
-
 }
 
 func (m *MallOrderApi) CancelOrder(c *gin.Context) {
 	orderNo := c.Param("orderNo")
 	token := c.GetHeader("token")
 	if err := mallOrderService.CancelOrder(token, orderNo); err != nil {
-		global.GVA_LOG.Error("订单签收失败", zap.Error(err))
-		response.FailWithMessage("订单签收失败:"+err.Error(), c)
+		global.GVA_LOG.Error("订单取消失败", zap.Error(err))
+		response.FailWithMessage("订单取消失败:"+err.Error(), c)
+		return
 	}
-	response.OkWithMessage("订单签收成功", c)
-
+	response.OkWithMessage("订单取消成功", c)
 }
+
 func (m *MallOrderApi) OrderDetailPage(c *gin.Context) {
 	orderNo := c.Param("orderNo")
 	token := c.GetHeader("token")
@@ -96,7 +105,7 @@ func (m *MallOrderApi) OrderList(c *gin.Context) {
 		global.GVA_LOG.Error("查询失败!", zap.Error(err))
 		response.FailWithMessage("查询失败"+err.Error(), c)
 	} else if len(list) < 1 {
-		// 前端项目这里有一个取数逻辑，如果数组为空，数组需要为[] 不能是Null
+		// 前端项目这里有一个取数逻辑, 如果数组为空, 数组需要为[] 不能是Null
 		response.OkWithDetailed(response.PageResult{
 			List:       make([]interface{}, 0),
 			TotalCount: total,
@@ -111,5 +120,4 @@ func (m *MallOrderApi) OrderList(c *gin.Context) {
 			PageSize:   5,
 		}, "SUCCESS", c)
 	}
-
 }

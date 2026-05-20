@@ -2,12 +2,12 @@ package manage
 
 import (
 	"github.com/gin-gonic/gin"
-	"go.uber.org/zap"
 	"github.com/web3-mall/mall-server/global"
 	"github.com/web3-mall/mall-server/model/common/request"
 	"github.com/web3-mall/mall-server/model/common/response"
 	"github.com/web3-mall/mall-server/model/manage"
 	manageReq "github.com/web3-mall/mall-server/model/manage/request"
+	"go.uber.org/zap"
 	"strconv"
 )
 
@@ -16,7 +16,10 @@ type ManageGoodsInfoApi struct {
 
 func (m *ManageGoodsInfoApi) CreateGoodsInfo(c *gin.Context) {
 	var mallGoodsInfo manageReq.GoodsInfoAddParam
-	_ = c.ShouldBindJSON(&mallGoodsInfo)
+	if err := c.ShouldBindJSON(&mallGoodsInfo); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	if err := mallGoodsInfoService.CreateMallGoodsInfo(mallGoodsInfo); err != nil {
 		global.GVA_LOG.Error("创建失败!", zap.Error(err))
 		response.FailWithMessage("创建失败!"+err.Error(), c)
@@ -28,7 +31,10 @@ func (m *ManageGoodsInfoApi) CreateGoodsInfo(c *gin.Context) {
 // DeleteMallGoodsInfo 删除MallGoodsInfo
 func (m *ManageGoodsInfoApi) DeleteGoodsInfo(c *gin.Context) {
 	var mallGoodsInfo manage.MallGoodsInfo
-	_ = c.ShouldBindJSON(&mallGoodsInfo)
+	if err := c.ShouldBindJSON(&mallGoodsInfo); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	if err := mallGoodsInfoService.DeleteMallGoodsInfo(mallGoodsInfo); err != nil {
 		global.GVA_LOG.Error("删除失败!", zap.Error(err))
 		response.FailWithMessage("删除失败"+err.Error(), c)
@@ -40,7 +46,10 @@ func (m *ManageGoodsInfoApi) DeleteGoodsInfo(c *gin.Context) {
 // ChangeMallGoodsInfoByIds 批量删除MallGoodsInfo
 func (m *ManageGoodsInfoApi) ChangeGoodsInfoByIds(c *gin.Context) {
 	var IDS request.IdsReq
-	_ = c.ShouldBindJSON(&IDS)
+	if err := c.ShouldBindJSON(&IDS); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	sellStatus := c.Param("status")
 	if err := mallGoodsInfoService.ChangeMallGoodsInfoByIds(IDS, sellStatus); err != nil {
 		global.GVA_LOG.Error("修改商品状态失败!", zap.Error(err))
@@ -53,10 +62,13 @@ func (m *ManageGoodsInfoApi) ChangeGoodsInfoByIds(c *gin.Context) {
 // UpdateMallGoodsInfo 更新MallGoodsInfo
 func (m *ManageGoodsInfoApi) UpdateGoodsInfo(c *gin.Context) {
 	var mallGoodsInfo manageReq.GoodsInfoUpdateParam
-	_ = c.ShouldBindJSON(&mallGoodsInfo)
+	if err := c.ShouldBindJSON(&mallGoodsInfo); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	if err := mallGoodsInfoService.UpdateMallGoodsInfo(mallGoodsInfo); err != nil {
 		global.GVA_LOG.Error("更新失败!", zap.Error(err))
-		response.FailWithMessage("更新失败"+err.Error(), c)
+		response.FailWithMessage("更新失败:"+err.Error(), c)
 	} else {
 		response.OkWithMessage("更新成功", c)
 	}
@@ -69,6 +81,7 @@ func (m *ManageGoodsInfoApi) FindGoodsInfo(c *gin.Context) {
 	if err != nil {
 		global.GVA_LOG.Error("查询失败!", zap.Error(err))
 		response.FailWithMessage("查询失败"+err.Error(), c)
+		return
 	}
 	goodsInfoRes := make(map[string]interface{})
 	goodsInfoRes["goods"] = goodsInfo
@@ -82,7 +95,6 @@ func (m *ManageGoodsInfoApi) FindGoodsInfo(c *gin.Context) {
 		}
 	}
 	response.OkWithData(goodsInfoRes, c)
-
 }
 
 // GetMallGoodsInfoList 分页获取MallGoodsInfo列表

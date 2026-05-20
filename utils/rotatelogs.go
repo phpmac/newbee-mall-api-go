@@ -2,8 +2,8 @@ package utils
 
 import (
 	"github.com/natefinch/lumberjack"
-	"go.uber.org/zap/zapcore"
 	"github.com/web3-mall/mall-server/global"
+	"go.uber.org/zap/zapcore"
 	"os"
 )
 

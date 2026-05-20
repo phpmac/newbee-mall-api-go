@@ -2,7 +2,6 @@ package manage
 
 import (
 	"github.com/gin-gonic/gin"
-	"go.uber.org/zap"
 	"github.com/web3-mall/mall-server/global"
 	"github.com/web3-mall/mall-server/model/common/request"
 	"github.com/web3-mall/mall-server/model/common/response"
@@ -10,6 +9,7 @@ import (
 	"github.com/web3-mall/mall-server/model/manage"
 	manageReq "github.com/web3-mall/mall-server/model/manage/request"
 	"github.com/web3-mall/mall-server/utils"
+	"go.uber.org/zap"
 	"strconv"
 )
 
@@ -19,7 +19,10 @@ type ManageAdminUserApi struct {
 // 创建AdminUser
 func (m *ManageAdminUserApi) CreateAdminUser(c *gin.Context) {
 	var params manageReq.MallAdminParam
-	_ = c.ShouldBindJSON(&params)
+	if err := c.ShouldBindJSON(&params); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	if err := utils.Verify(params, utils.AdminUserRegisterVerify); err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -40,10 +43,10 @@ func (m *ManageAdminUserApi) CreateAdminUser(c *gin.Context) {
 // 修改密码
 func (m *ManageAdminUserApi) UpdateAdminUserPassword(c *gin.Context) {
 	var req manageReq.MallUpdatePasswordParam
-	_ = c.ShouldBindJSON(&req)
-	//mallAdminUserName := manage.MallAdminUser{
-	//	LoginPassword: utils.MD5V([]byte(req.LoginPassword)),
-	//}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	userToken := c.GetHeader("token")
 	if err := mallAdminUserService.UpdateMallAdminPassWord(userToken, req); err != nil {
 		global.GVA_LOG.Error("更新失败!", zap.Error(err))
@@ -51,13 +54,15 @@ func (m *ManageAdminUserApi) UpdateAdminUserPassword(c *gin.Context) {
 	} else {
 		response.OkWithMessage("更新成功", c)
 	}
-
 }
 
 // 更新用户名
 func (m *ManageAdminUserApi) UpdateAdminUserName(c *gin.Context) {
 	var req manageReq.MallUpdateNameParam
-	_ = c.ShouldBindJSON(&req)
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	userToken := c.GetHeader("token")
 	if err := mallAdminUserService.UpdateMallAdminName(userToken, req); err != nil {
 		global.GVA_LOG.Error("更新失败!", zap.Error(err))
@@ -82,7 +87,10 @@ func (m *ManageAdminUserApi) AdminUserProfile(c *gin.Context) {
 // AdminLogin 管理员登陆
 func (m *ManageAdminUserApi) AdminLogin(c *gin.Context) {
 	var adminLoginParams manageReq.MallAdminLoginParam
-	_ = c.ShouldBindJSON(&adminLoginParams)
+	if err := c.ShouldBindJSON(&adminLoginParams); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	if err, _, adminToken := mallAdminUserService.AdminLogin(adminLoginParams); err != nil {
 		response.FailWithMessage("登陆失败", c)
 	} else {
@@ -98,7 +106,6 @@ func (m *ManageAdminUserApi) AdminLogout(c *gin.Context) {
 	} else {
 		response.OkWithMessage("登出成功", c)
 	}
-
 }
 
 // UserList 商城注册用户列表
@@ -122,7 +129,10 @@ func (m *ManageAdminUserApi) UserList(c *gin.Context) {
 func (m *ManageAdminUserApi) LockUser(c *gin.Context) {
 	lockStatus, _ := strconv.Atoi(c.Param("lockStatus"))
 	var IDS request.IdsReq
-	_ = c.ShouldBindJSON(&IDS)
+	if err := c.ShouldBindJSON(&IDS); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	if err := mallUserService.LockUser(IDS, lockStatus); err != nil {
 		global.GVA_LOG.Error("更新失败!", zap.Error(err))
 		response.FailWithMessage("更新失败", c)
@@ -132,7 +142,6 @@ func (m *ManageAdminUserApi) LockUser(c *gin.Context) {
 }
 
 // UploadFile 上传单图
-// 此处上传图片的功能可用，但是原前端项目的图片链接为服务器地址，如需要显示图片，需要修改前端指向的图片链接
 func (m *ManageAdminUserApi) UploadFile(c *gin.Context) {
 	var file example.ExaFileUploadAndDownload
 	noSave := c.DefaultQuery("noSave", "0")
@@ -142,12 +151,11 @@ func (m *ManageAdminUserApi) UploadFile(c *gin.Context) {
 		response.FailWithMessage("接收文件失败", c)
 		return
 	}
-	err, file = fileUploadAndDownloadService.UploadFile(header, noSave) // 文件上传后拿到文件路径
+	err, file = fileUploadAndDownloadService.UploadFile(header, noSave)
 	if err != nil {
 		global.GVA_LOG.Error("修改数据库链接失败!", zap.Error(err))
 		response.FailWithMessage("修改数据库链接失败", c)
 		return
 	}
-	//这里直接使用本地的url
 	response.OkWithData("http://localhost:8888/"+file.Url, c)
 }

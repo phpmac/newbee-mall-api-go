@@ -2,10 +2,10 @@ package upload
 
 import (
 	"errors"
-	"go.uber.org/zap"
-	"io"
 	"github.com/web3-mall/mall-server/global"
 	"github.com/web3-mall/mall-server/utils"
+	"go.uber.org/zap"
+	"io"
 	"mime/multipart"
 	"os"
 	"path"

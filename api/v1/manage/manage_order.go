@@ -2,10 +2,10 @@ package manage
 
 import (
 	"github.com/gin-gonic/gin"
-	"go.uber.org/zap"
 	"github.com/web3-mall/mall-server/global"
 	"github.com/web3-mall/mall-server/model/common/request"
 	"github.com/web3-mall/mall-server/model/common/response"
+	"go.uber.org/zap"
 )
 
 type ManageOrderApi struct {
@@ -14,7 +14,10 @@ type ManageOrderApi struct {
 // CheckDoneOrder 发货
 func (m *ManageOrderApi) CheckDoneOrder(c *gin.Context) {
 	var IDS request.IdsReq
-	_ = c.ShouldBindJSON(&IDS)
+	if err := c.ShouldBindJSON(&IDS); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	if err := mallOrderService.CheckDone(IDS); err != nil {
 		global.GVA_LOG.Error("更新失败!", zap.Error(err))
 		response.FailWithMessage("更新失败", c)
@@ -26,7 +29,10 @@ func (m *ManageOrderApi) CheckDoneOrder(c *gin.Context) {
 // CheckOutOrder 出库
 func (m *ManageOrderApi) CheckOutOrder(c *gin.Context) {
 	var IDS request.IdsReq
-	_ = c.ShouldBindJSON(&IDS)
+	if err := c.ShouldBindJSON(&IDS); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	if err := mallOrderService.CheckOut(IDS); err != nil {
 		global.GVA_LOG.Error("更新失败!", zap.Error(err))
 		response.FailWithMessage("更新失败", c)
@@ -35,10 +41,13 @@ func (m *ManageOrderApi) CheckOutOrder(c *gin.Context) {
 	}
 }
 
-// CloseOrder 出库
+// CloseOrder 关闭订单
 func (m *ManageOrderApi) CloseOrder(c *gin.Context) {
 	var IDS request.IdsReq
-	_ = c.ShouldBindJSON(&IDS)
+	if err := c.ShouldBindJSON(&IDS); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	if err := mallOrderService.CloseOrder(IDS); err != nil {
 		global.GVA_LOG.Error("更新失败!", zap.Error(err))
 		response.FailWithMessage("更新失败", c)

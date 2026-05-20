@@ -1,8 +1,8 @@
 package utils
 
 import (
-	"go.uber.org/zap"
 	"github.com/web3-mall/mall-server/global"
+	"go.uber.org/zap"
 	"os"
 )
 

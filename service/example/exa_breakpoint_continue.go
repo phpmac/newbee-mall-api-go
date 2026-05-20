@@ -2,9 +2,9 @@ package example
 
 import (
 	"errors"
-	"gorm.io/gorm"
 	"github.com/web3-mall/mall-server/global"
 	"github.com/web3-mall/mall-server/model/example"
+	"gorm.io/gorm"
 )
 
 type FileUploadAndDownloadService struct {

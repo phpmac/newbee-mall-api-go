@@ -2,11 +2,11 @@ package mall
 
 import (
 	"github.com/gin-gonic/gin"
-	"go.uber.org/zap"
 	"github.com/web3-mall/mall-server/global"
 	"github.com/web3-mall/mall-server/model/common/response"
 	mallReq "github.com/web3-mall/mall-server/model/mall/request"
 	"github.com/web3-mall/mall-server/utils"
+	"go.uber.org/zap"
 )
 
 type MallUserApi struct {
@@ -14,7 +14,10 @@ type MallUserApi struct {
 
 func (m *MallUserApi) UserRegister(c *gin.Context) {
 	var req mallReq.RegisterUserParam
-	_ = c.ShouldBindJSON(&req)
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	if err := utils.Verify(req, utils.MallUserRegisterVerify); err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -54,7 +57,10 @@ func (m *MallUserApi) GetUserInfo(c *gin.Context) {
 
 func (m *MallUserApi) UserLogin(c *gin.Context) {
 	var req mallReq.UserLoginParam
-	_ = c.ShouldBindJSON(&req)
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.FailWithMessage("参数错误:"+err.Error(), c)
+		return
+	}
 	if err, _, adminToken := mallUserService.UserLogin(req); err != nil {
 		response.FailWithMessage("登陆失败", c)
 	} else {
